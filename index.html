@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多人乱战_多人乱战技巧_多人乱战玩法解析</title>
+<meta name="description" content="乱战竞技社是专注多人乱战玩法研究与实战复盘的内容品牌，为玩家拆解多人乱战的地图节奏、阵容搭配与临场决策。">
+<meta name="keywords" content="多人乱战,乱战技巧,多人对战,乱战玩法,团队竞技">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="多人乱战_多人乱战技巧_多人乱战玩法解析">
+<meta property="og:description" content="乱战竞技社为你拆解多人乱战的打法、阵容与临场决策，帮助每位玩家读懂混乱战场里的秩序。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "乱战竞技社",
+  "alternateName": "乱战竞技",
+  "description": "专注多人乱战玩法研究、实战复盘与战局解析的内容品牌。",
+  "foundingDate": "2021-06-18",
+  "areaServed": "CN",
+  "knowsAbout": ["多人乱战","乱战技巧","团队对战","战场节奏","阵容搭配"],
+  "slogan": "在混乱中建立秩序"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "乱战竞技社",
+  "inLanguage": "zh-CN",
+  "about": "多人乱战玩法与解析",
+  "publisher": {"@type": "Organization","name":"乱战竞技社"}
+}
+</script>
+<style>
+:root{
+  --brand:#2f6fed;
+  --brand-deep:#1c46a8;
+  --brand-soft:#e6eefc;
+  --accent:#ff6a3d;
+  --accent-soft:#fff0ea;
+  --ink:#1a2233;
+  --ink-2:#3c4759;
+  --ink-3:#6b7789;
+  --line:#dde4ef;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --ok:#16a37a;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(26,34,51,.08);
+  --shadow-lg:0 14px 40px rgba(26,34,51,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(14px,.92rem + .2vw,16px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1.2rem;height:64px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.1rem;letter-spacing:.5px;color:var(--brand-deep);flex-shrink:0}
+.logo-mark{
+  width:32px;height:32px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+}
+nav.main-nav{margin-left:auto}
+nav.main-nav ul{display:flex;gap:1.4rem}
+nav.main-nav a{
+  font-size:.92rem;color:var(--ink-2);padding:.35rem 0;position:relative;transition:color .2s;
+}
+nav.main-nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;
+  background:var(--brand);transition:right .25s ease;border-radius:2px;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{color:var(--brand-deep)}
+nav.main-nav a:hover::after,nav.main-nav a:focus-visible::after{right:0}
+.nav-cta{
+  background:var(--brand);color:#fff;padding:.5rem 1.1rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.nav-cta:hover,.nav-cta:focus-visible{background:var(--brand-deep);transform:translateY(-1px);box-shadow:0 6px 16px rgba(47,111,237,.3)}
+.burger{display:none;width:40px;height:40px;border-radius:10px;margin-left:auto;position:relative}
+.burger span{
+  position:absolute;left:10px;right:10px;height:2px;background:var(--ink-2);border-radius:2px;transition:.28s;
+}
+.burger span:nth-child(1){top:13px}
+.burger span:nth-child(2){top:19px}
+.burger span:nth-child(3){top:25px}
+.burger[aria-expanded="true"] span:nth-child(1){top:19px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:19px;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 85% -10%,rgba(255,106,61,.18),transparent 60%),
+    radial-gradient(900px 500px at 0% 0%,rgba(47,111,237,.2),transparent 55%),
+    linear-gradient(160deg,#101a30 0%,#16233f 55%,#1b2d52 100%);
+  color:#eef3fb;
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:90px;
+  background:linear-gradient(to top,var(--bg),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative;z-index:2}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  padding:.3rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:.5px;color:#cfdcf5;margin-bottom:1.1rem;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,106,61,.22)}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3.15rem);line-height:1.2;font-weight:800;letter-spacing:.5px;
+  margin-bottom:1rem;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#8fb4ff,#ffb199);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:#c3d0e8;font-size:clamp(.95rem,1.4vw,1.06rem);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;
+  padding:.72rem 1.5rem;font-size:.94rem;font-weight:600;transition:.22s;border:1px solid transparent;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(255,106,61,.32)}
+.btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,106,61,.42)}
+.btn-ghost{border-color:rgba(255,255,255,.32);color:#e8eefb}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2.2rem}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;letter-spacing:.5px}
+.hero-stats span{font-size:.8rem;color:#9fb0cc}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:20px;box-shadow:0 24px 60px rgba(4,10,24,.55);
+  border:1px solid rgba(255,255,255,.14);
+}
+.hero-badge{
+  position:absolute;left:-14px;bottom:18px;
+  background:#fff;color:var(--ink);border-radius:14px;padding:.65rem .95rem;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:600;
+  animation:floaty 5s ease-in-out infinite;
+}
+.hero-badge i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(22,163,122,.18);font-style:normal}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- section base ---------- */
+section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+.sec-head{max-width:46rem;margin-bottom:clamp(1.6rem,3.5vw,2.6rem)}
+.sec-kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand);background:var(--brand-soft);padding:.22rem .8rem;border-radius:999px;margin-bottom:.8rem;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.9vw,2rem);line-height:1.3;letter-spacing:.4px}
+.sec-head p{color:var(--ink-3);margin-top:.6rem;font-size:.95rem}
+
+/* ---------- about / pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.pillar{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.2rem;transition:.25s;position:relative;overflow:hidden;
+}
+.pillar::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--brand);opacity:0;transition:.25s;
+}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c6d6f5}
+.pillar:hover::before{opacity:1}
+.pillar .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:1.05rem;margin-bottom:.9rem;
+}
+.pillar:nth-child(2) .ico{background:var(--accent-soft);color:#c8491f}
+.pillar:nth-child(3) .ico{background:#e7f7f1;color:#0f7c5c}
+.pillar:nth-child(4) .ico{background:#f2ecfd;color:#5a3bb5}
+.pillar h3{font-size:1.02rem;margin-bottom:.4rem}
+.pillar p{font-size:.87rem;color:var(--ink-3);line-height:1.7}
+
+/* ---------- filter / tactics ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;
+  font-size:.85rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:.28s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c6d6f5}
+.card-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-tag{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(16,26,48,.78);color:#fff;
+  font-size:.72rem;letter-spacing:.5px;padding:.22rem .65rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.02rem;line-height:1.45;margin-bottom:.45rem}
+.card-body p{font-size:.86rem;color:var(--ink-3);line-height:1.7;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;font-size:.78rem;color:var(--ink-3)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .7rem;font-size:.78rem;color:var(--ink-3);transition:.2s;background:#fff;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#c8491f;font-weight:600}
+.like-btn[aria-pressed="true"] .heart{transform:scale(1.15)}
+.heart{display:inline-block;transition:transform .2s}
+.no-result{
+  display:none;grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-3);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);font-size:.9rem;
+}
+.no-result.show{display:block}
+
+/* ---------- rhythm timeline ---------- */
+.rhythm{background:linear-gradient(180deg,#eef3fc,#f6f8fc)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.tl-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.3rem;
+  position:relative;transition:.25s;
+}
+.tl-item:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.tl-step{
+  font-size:.72rem;font-weight:800;letter-spacing:1.5px;color:var(--brand);
+  background:var(--brand-soft);display:inline-block;padding:.18rem .65rem;border-radius:6px;margin-bottom:.75rem;
+}
+.tl-item h3{font-size:1.02rem;margin-bottom:.4rem}
+.tl-item p{font-size:.86rem;color:var(--ink-3)}
+.tl-item b{color:var(--brand-deep)}
+
+/* ---------- character / lineup ---------- */
+.lineup-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.lineup-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
+.lineup-list{display:grid;gap:.9rem;margin-top:1.4rem}
+.lineup-item{
+  display:flex;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;
+  transition:.22s;
+}
+.lineup-item:hover{border-color:#c6d6f5;transform:translateX(4px)}
+.lineup-item .num{
+  flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:.8rem;font-weight:800;
+}
+.lineup-item strong{display:block;font-size:.92rem;margin-bottom:.1rem}
+.lineup-item span{font-size:.83rem;color:var(--ink-3)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:52rem;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;transition:.2s}
+.faq-item[open]{border-color:#c6d6f5;box-shadow:var(--shadow)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:1rem 1.2rem;font-weight:600;font-size:.96rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";font-size:1.25rem;color:var(--brand);font-weight:400;transition:transform .25s;flex-shrink:0;
+}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 1.2rem 1.1rem;font-size:.88rem;color:var(--ink-3);line-height:1.8}
+
+/* ---------- commentary / quotes ---------- */
+.comments-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.2rem,3vw,2rem)}
+.comment-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.comment-form input{
+  flex:1 1 220px;border:1px solid var(--line);border-radius:10px;padding:.65rem .9rem;font-size:.9rem;
+  font-family:inherit;color:var(--ink);transition:.2s;background:#fbfcfe;
+}
+.comment-form input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,111,237,.15);background:#fff}
+.comment-form button{
+  background:var(--brand);color:#fff;border-radius:10px;padding:.65rem 1.3rem;font-size:.9rem;font-weight:600;transition:.2s;
+}
+.comment-form button:hover{background:var(--brand-deep)}
+.comment-list{display:grid;gap:.9rem}
+.comment{
+  display:flex;gap:.8rem;padding:.9rem;border-radius:12px;background:#f7f9fd;border:1px solid #eef2f9;
+  animation:fadeUp .35s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.avatar{
+  flex-shrink:0;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  color:#fff;font-weight:700;font-size:.85rem;
+}
+.comment-body strong{font-size:.88rem}
+.comment-body p{font-size:.86rem;color:var(--ink-2);margin-top:.15rem}
+.comment-body time{font-size:.74rem;color:var(--ink-3)}
+
+/* ---------- cta ---------- */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-deep),var(--brand) 60%,#4a86f7);
+  border-radius:22px;color:#fff;padding:clamp(1.8rem,4.5vw,3.2rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 20px 50px rgba(28,70,168,.28);
+}
+.cta-band h2{font-size:clamp(1.35rem,2.8vw,1.9rem);line-height:1.35;margin-bottom:.6rem}
+.cta-band p{color:#d6e3fb;font-size:.92rem;max-width:32em}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end}
+.cta-actions .btn-white{background:#fff;color:var(--brand-deep);font-weight:700}
+.cta-actions .btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.cta-actions .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+.cta-actions .btn-line:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- toast & modal ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#1a2233;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.86rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,22,36,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:150;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;padding:1.6rem;width:min(440px,100%);box-shadow:var(--shadow-lg);
+  animation:pop .25s ease;
+}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.modal h3{font-size:1.1rem;margin-bottom:.5rem}
+.modal p{font-size:.88rem;color:var(--ink-3);margin-bottom:1.1rem}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+.modal .btn-sm{border-radius:10px;padding:.55rem 1.1rem;font-size:.86rem;font-weight:600}
+.btn-gray{background:#eef2f9;color:var(--ink-2)}
+.btn-gray:hover{background:#e2e9f5}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:var(--brand-deep)}
+
+/* ---------- back to top ---------- */
+#backTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:14px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);pointer-events:none;transition:.28s;z-index:90;
+}
+#backTop.show{opacity:1;transform:none;pointer-events:auto}
+#backTop:hover{background:var(--brand-deep)}
+
+/* ---------- footer ---------- */
+footer.site-footer{background:#101a30;color:#93a3bf;padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2rem}
+.foot-grid h4{color:#e8eefb;font-size:.95rem;margin-bottom:.9rem;letter-spacing:.5px}
+.foot-grid p,.foot-grid li,.foot-grid a{font-size:.85rem;line-height:1.9}
+.foot-grid a{color:#93a3bf;transition:.2s}
+.foot-grid a:hover{color:#fff}
+.foot-brand .logo{color:#fff;margin-bottom:.7rem}
+.foot-brand p{max-width:26em}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.3rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;
+}
+.foot-bottom span{color:#6f7f9b}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{order:-1;max-width:520px}
+  .lineup-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .cta-actions{justify-content:flex-start}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-wrap{height:58px}
+  nav.main-nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.8rem 5vw 1.2rem;box-shadow:0 16px 30px rgba(26,34,51,.1);
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:0}
+  nav.main-nav a{display:block;padding:.7rem 0;border-bottom:1px solid #f0f3f9;font-size:.95rem}
+  nav.main-nav a::after{display:none}
+  .nav-cta{display:none}
+  .burger{display:block}
+  .cards,.timeline{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .hero-stats b{font-size:1.25rem}
+  .hero-badge{left:auto;right:8px;bottom:-10px}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .sec-head h2{letter-spacing:0}
+}
+@media (max-width:420px){
+  .btn{padding:.62rem 1.1rem;font-size:.88rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="乱战竞技社 首页">
+      <span class="logo-mark" aria-hidden="true">乱</span>
+      乱战竞技社
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">乱战认知</a></li>
+        <li><a href="#tactics">实战打法</a></li>
+        <li><a href="#rhythm">战局节奏</a></li>
+        <li><a href="#lineup">阵容搭配</a></li>
+        <li><a href="#comments">玩家讨论</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#join">加入社群</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag"><i class="dot" aria-hidden="true"></i>乱战竞技社 · 战局研究第 12 期</span>
+        <h1 id="heroTitle">多人乱战：在混乱里找回<em>可读的秩序</em></h1>
+        <p class="lead">当八人、十六人乃至更多人同时进入同一片战场，胜负往往不属于操作最快的人，而属于最先读懂乱战结构的人。乱战竞技社长期拆解多人乱战的节奏、站位与临场决策，把看似无序的混战，整理成可以复盘、可以练习、可以复用的方法。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tactics">查看实战打法 →</a>
+          <a class="btn btn-ghost" href="#rhythm">了解战局节奏</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>48</b><span>乱战复盘案例</span></div>
+          <div><b>6</b><span>核心节奏节点</span></div>
+          <div><b>1200+</b><span>社群玩家</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70"
+             alt="多人乱战场景中玩家在复杂战场里协同推进的画面" width="900" height="640" fetchpriority="high">
+        <div class="hero-badge"><i aria-hidden="true"></i>本期焦点：乱战中的二次进场时机</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">乱战认知</span>
+        <h2 id="introTitle">多人乱战不是无序混战，而是四层结构的叠加</h2>
+        <p>很多玩家把多人乱战理解为“看到人就打”，于是整局都在追人、被追、再追人。真正高质量的乱战，其实是信息层、位置层、资源层与心理层同时运作的结果。读懂这四层，才能在战场上做出稳定判断。</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="ico" aria-hidden="true">信</div>
+          <h3>信息层：先看清再出手</h3>
+          <p>多人乱战最大的成本是信息过载。远处枪线、近处脚步、队友报点、地图提示同时涌入，需要有意识地筛掉无效信息，只保留“谁可能下一秒打我”这一条主线。</p>
+        </article>
+        <article class="pillar">
+          <div class="ico" aria-hidden="true">位</div>
+          <h3>位置层：站位决定生存率</h3>
+          <p>乱战里没有绝对安全的位置，只有相对安全的角度。能同时被三条枪线覆盖的点位注定站不住，而背靠掩体、只对单一方向的站位，即便被围也能换掉一人。</p>
+        </article>
+        <article class="pillar">
+          <div class="ico" aria-hidden="true">资</div>
+          <h3>资源层：把优势花在关键处</h3>
+          <p>技能、弹药、治疗与复活次数都是乱战资源。高手不会在开局把资源打空，而是留一手用在战局转折点，让一次关键补给变成整局的支点。</p>
+        </article>
+        <article class="pillar">
+          <div class="ico" aria-hidden="true">心</div>
+          <h3>心理层：让对手先犯错</h3>
+          <p>乱战中最常见的失误来自急躁。故意示弱、后撤半步、放慢节奏，都能诱发对手提前交技能，进而把对方的主动权转移到自己手里。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TACTICS -->
+  <section id="tactics" aria-labelledby="tacticsTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">实战打法</span>
+        <h2 id="tacticsTitle">六类多人乱战打法，按战场情境选择</h2>
+        <p>不同地图、不同人数、不同队友水平，对应的打法完全不同。下面六类打法覆盖了多数乱战场景，可按标签筛选查看，点击爱心可标记你正在练习的方向。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="打法标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="进攻" aria-pressed="false">进攻</button>
+        <button class="chip" data-filter="防守" aria-pressed="false">防守</button>
+        <button class="chip" data-filter="支援" aria-pressed="false">支援</button>
+        <button class="chip" data-filter="节奏" aria-pressed="false">节奏</button>
+      </div>
+      <div class="cards" id="cardGrid">
+        <article class="card" data-cat="进攻">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=60"
+                 alt="多人乱战中抢先手进攻的打法示意" width="700" height="438" loading="lazy">
+            <span class="card-tag">进攻</span>
+          </div>
+          <div class="card-body">
+            <h3>抢角先手：把乱战打在对方阵型外侧</h3>
+            <p>不要正面撞进人群，而是沿地图边缘提前占住侧翼角度。多人乱战里最有效的输出，往往来自对手没有预判到的第二个方向。</p>
+            <div class="card-meta">
+              <span>阅读 8 分钟</span>
+              <button class="like-btn" aria-pressed="false"><i class="heart" aria-hidden="true">♥</i><span class="like-count">216</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="防守">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=700&q=60"
+                 alt="多人乱战防守时利用掩体卡位的场景" width="700" height="438" loading="lazy">
+            <span class="card-tag">防守</span>
+          </div>
+          <div class="card-body">
+            <h3>卡点回撤：用一条窄通道换三个人头</h3>
+            <p>当乱战人数处于劣势，最忌讳的是原地乱转。向后收缩到单一入口，让对面只能一个一个进来，人数差会被地形抹平。</p>
+            <div class="card-meta">
+              <span>阅读 6 分钟</span>
+              <button class="like-btn" aria-pressed="false"><i class="heart" aria-hidden="true">♥</i><span class="like-count">184</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="支援">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=700&q=60"
+                 alt="多人乱战队友之间互相支援配合的画面" width="700" height="438" loading="lazy">
+            <span class="card-tag">支援</span>
+          </div>
+          <div class="card-body">
+            <h3>二次进场：慢半拍的人才是收割者</h3>
+            <p>乱战开局冲进去的人常常先倒下。真正拉开差距的，是在第一轮火力交换结束后稳住状态、从侧面二次进场的支援位。</p>
+            <div class="card-meta">
+              <span>阅读 9 分钟</span>
+              <button class="like-btn" aria-pressed="false"><i class="heart" aria-hidden="true">♥</i><span class="like-count">302</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="节奏">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=60"
+                 alt="多人乱战中期节奏转换时的地图视野" width="700" height="438" loading="lazy">
+            <span class="card-tag">节奏</span>
+          </div>
+          <div class="card-body">
+            <h3>断节奏：让对手的推进停在三秒之外</h3>
+            <p>连续的小骚扰比一次完美团战更有效。用技能、视野和脚步声打断对方推进节奏，对方的配合会在反复等待中逐渐散架。</p>
+            <div class="card-meta">
+              <span>阅读 7 分钟</span>
+              <button class="like-btn" aria-pressed="false"><i class="heart" aria-hidden="true">♥</i><span class="like-count">157</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="进攻">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=60"
+                 alt="多人乱战全程高节奏对冲的战斗画面" width="700" height="438" loading="lazy">
+            <span class="card-tag">进攻</span>
+          </div>
+          <div class="card-body">
+            <h3>双线压制：把乱战切成两个小战场</h3>
+            <p>全队挤在一起打只会被范围技能一锅端。分出两条小战线，让对手难以集中火力，多打少的窗口就会自然出现。</p>
+            <div class="card-meta">
+              <span>阅读 8 分钟</span>
+              <button class="like-btn" aria-pressed="false"><i class="heart" aria-hidden="true">♥</i><span class="like-count">241</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="防守">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=60"
+                 alt="多人乱战残局阶段玩家冷静判断的场景" width="700" height="438" loading="lazy">
+            <span class="card-tag">防守</span>
+          </div>
+          <div class="card-body">
+            <h3>残局冷静：最后三人时先别急着开枪</h3>
+            <p>残局的胜负通常由一次判断决定。先确认剩余敌人的方向与状态，再决定是打、是绕还是守，比立刻开枪更能锁定胜局。</p>
+            <div class="card-meta">
+              <span>阅读 5 分钟</span>
+              <button class="like-btn" aria-pressed="false"><i class="heart" aria-hidden="true">♥</i><span class="like-count">198</span></button>
+            </div>
+          </div>
+        </article>
+        <p class="no-result" id="noResult">当前标签下暂时没有匹配的打法，试试切换到「全部」查看完整内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RHYTHM -->
+  <section id="rhythm" class="rhythm" aria-labelledby="rhythmTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">战局节奏</span>
+        <h2 id="rhythmTitle">多人乱战的六个节奏节点，从开局到收尾</h2>
+        <p>乱战看起来随时在打，但节奏其实有清晰的起承转合。把整局拆成六个节点，就能知道每个阶段该做什么、不该做什么。</p>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-step">节点 01</span>
+          <h3>开局铺开：先散后聚</h3>
+          <p>开局不要立刻抱团冲锋，先让队员向两侧铺开占视野，再在<b>中段落位</b>集合。分散获取信息，集中形成战力，是乱战开局最稳的顺序。</p>
+        </article>
+        <article class="tl-item">
+          <span class="tl-step">节点 02</span>
+          <h3>首轮接触：试探而非决斗</h3>
+          <p>第一次交火的意义是交换信息。用短促火力确认对面人数与方向，避免把全部资源投进一场没有把握的对拼，保留后手才有第二波。</p>
+        </article>
+        <article class="tl-item">
+          <span class="tl-step">节点 03</span>
+          <h3>中段拉扯：谁先动谁吃亏</h3>
+          <p>乱战中期是耐心的较量。双方都在等对方先暴露位置，这时用视野道具制造信息差，往往比强行开团收益更高。</p>
+        </article>
+        <article class="tl-item">
+          <span class="tl-step">节点 04</span>
+          <h3>资源窗口：抓住对手补给空档</h3>
+          <p>对手回补、换弹、治疗的那几秒，就是乱战里最值钱的窗口。提前把队伍位置压到可进攻角度，窗口一出现立刻推进。</p>
+        </article>
+        <article class="tl-item">
+          <span class="tl-step">节点 05</span>
+          <h3>二次进场：收割而非围观</h3>
+          <p>第一轮打完后，很多队伍会停在原地观望。此时从侧翼二次进场，用满状态对残血，把局势从均势直接推成优势。</p>
+        </article>
+        <article class="tl-item">
+          <span class="tl-step">节点 06</span>
+          <h3>残局收尾：稳比快重要</h3>
+          <p>人数领先时不要追着残血满地图跑。控制关键区域、等对手主动现身，用信息优势把最后几个人慢慢收掉。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINEUP -->
+  <section id="lineup" aria-labelledby="lineupTitle">
+    <div class="container">
+      <div class="lineup-grid">
+        <div>
+          <span class="sec-kicker">阵容搭配</span>
+          <h2 id="lineupTitle" style="font-size:clamp(1.4rem,2.9vw,2rem);line-height:1.3;letter-spacing:.4px;margin-bottom:.7rem">多人乱战阵容：四个位置，四种职责</h2>
+          <p style="color:var(--ink-3);font-size:.95rem">乱战阵容不是把最强角色堆在一起，而是让每个人在混乱里都有明确的第一反应。下面四个位置构成了一套稳定的乱战骨架，可根据队友风格微调。</p>
+          <div class="lineup-list">
+            <div class="lineup-item">
+              <span class="num">1</span>
+              <div><strong>破阵位 · 先手开道</strong><span>负责首个入场并制造混乱，用范围压制撕开对方阵型，为后续队友创造进入角度。</span></div>
+            </div>
+            <div class="lineup-item">
+              <span class="num">2</span>
+              <div><strong>火力位 · 稳定输出</strong><span>跟随破阵位推进，在中距离持续施压，是乱战里最稳定的伤害来源，也是最需要保护的人。</span></div>
+            </div>
+            <div class="lineup-item">
+              <span class="num">3</span>
+              <div><strong>支援位 · 补状态与补位</strong><span>不抢第一波，专职补治疗、补视野、补人数。支援位的存在感越低，队伍的整体容错就越高。</span></div>
+            </div>
+            <div class="lineup-item">
+              <span class="num">4</span>
+              <div><strong>游走位 · 制造信息差</strong><span>在两条战线之间来回游走，随时补枪或牵制，是乱战中最容易打出人数差的位置。</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="lineup-img">
+          <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=800&q=65"
+               alt="多人乱战阵容协作中四名队员分工推进的画面" width="800" height="1000" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section id="comments" aria-labelledby="commentsTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">玩家讨论</span>
+        <h2 id="commentsTitle">乱战竞技社 · 战局讨论区</h2>
+        <p>把你最近一局多人乱战里的困惑留在这里，社群会挑出高频问题做专项复盘。提交后即可看到自己的发言。</p>
+      </div>
+      <div class="comments-wrap">
+        <form class="comment-form" id="commentForm" autocomplete="off">
+          <label class="sr-only" for="commentInput">输入你的乱战问题</label>
+          <input id="commentInput" type="text" maxlength="80" placeholder="例如：乱战开局总被包围怎么办？" required>
+          <button type="submit">发布讨论</button>
+        </form>
+        <ul class="comment-list" id="commentList">
+          <li class="comment">
+            <span class="avatar" style="background:#2f6fed" aria-hidden="true">林</span>
+            <div class="comment-body">
+              <strong>林间听风</strong>
+              <p>按二次进场的思路练了两周，乱战存活率明显上来了，以前总是第一个冲进去第一个倒。</p>
+              <time datetime="2026-11-28">2026-11-28</time>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="avatar" style="background:#ff6a3d" aria-hidden="true">阿</span>
+            <div class="comment-body">
+              <strong>阿澈</strong>
+              <p>想问一下双线压制在人数少的时候还能用吗？我们固定队经常只有三个人。</p>
+              <time datetime="2026-11-30">2026-11-30</time>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="avatar" style="background:#16a37a" aria-hidden="true">小</span>
+            <div class="comment-body">
+              <strong>小满不吃亏</strong>
+              <p>残局别急着开枪这条太真实了，上次三人残局就是因为抢开一枪暴露位置被反打。</p>
+              <time datetime="2026-12-02">2026-12-02</time>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head" style="margin-inline:auto;text-align:center">
+        <span class="sec-kicker">常见疑问</span>
+        <h2 id="faqTitle">关于多人乱战的高频问题</h2>
+        <p style="margin-inline:auto">整理自社群讨论与复盘留言，点击问题即可展开查看回答。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>多人乱战里枪法一般，还有办法提升胜率吗？</summary>
+          <p>有。乱战的胜负只有一部分取决于枪法，更多取决于你是否在正确的时间出现在正确的位置。先练“不被打”的能力：减少暴露、学会借掩体、避免正面一对多，胜率往往比单纯压枪训练提升更快。</p>
+        </details>
+        <details class="faq-item">
+          <summary>队友总是一个人冲，多人乱战怎么组织配合？</summary>
+          <p>不要试图靠喊话约束所有人，而是给队伍一个明确的最低共同目标，比如“第一波等支援位到位再进”。把复杂配合降到一个所有人都能记住的规则，比长篇指挥更有效。</p>
+        </details>
+        <details class="faq-item">
+          <summary>乱战里被多人围攻时，应该还手还是先撤？</summary>
+          <p>先判断能否在倒下前换掉一人。如果能稳定带走对方一个，还手是有价值的；如果三条枪线同时覆盖，立即撤向窄通道或掩体，用生存时间等待队友切入，比原地硬拼更有意义。</p>
+        </details>
+        <details class="faq-item">
+          <summary>人数劣势时，多人乱战还有翻盘思路吗？</summary>
+          <p>有，核心是“缩小战场”。把人少的一方收缩到单一入口、狭窄通道或高台，强制对手一个一个进入，人数差就会被地形抵消，再用支援位的二次进场完成收尾。</p>
+        </details>
+        <details class="faq-item">
+          <summary>如何复盘一局多人乱战？</summary>
+          <p>只回看三个片段：第一次死亡前的位置选择、第一次资源交出的时机、残局第一次出手的判断。把这三处的想法写下来，比完整看十遍录像更能发现问题。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="joinTitle">加入乱战竞技社，一起把混乱拆成方法</h2>
+          <p>每周一次多人乱战主题复盘，每月一次社群内部交流赛。我们会把每一位成员的对局记录整理成可读的战局报告，让每次进场都有据可依。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-white" id="copyBtn" type="button">复制社群入口链接</button>
+          <button class="btn btn-line" id="reportBtn" type="button">内容纠错与反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">乱</span>乱战竞技社</a>
+        <p>专注多人乱战的战局研究与实战复盘，帮助玩家在混战中建立可复用的判断框架。乱战竞技社愿与每一位玩家一起，把混乱读成秩序。</p>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#intro">乱战认知</a></li>
+          <li><a href="#tactics">实战打法</a></li>
+          <li><a href="#rhythm">战局节奏</a></li>
+          <li><a href="#lineup">阵容搭配</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社群服务</h4>
+        <ul>
+          <li><a href="#comments">战局讨论区</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#join">社群入口</a></li>
+          <li><a href="#join">内容纠错</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li>成立时间：2021 年 6 月</li>
+          <li>研究方向：多人乱战与团队对战</li>
+          <li>更新频率：每周一期复盘</li>
+          <li>内容语言：简体中文</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 乱战竞技社 · 多人乱战内容研究</span>
+      <span>本站内容为玩法研究与观点分享</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">内容纠错与反馈</h3>
+    <p id="modalText">感谢你的反馈。请简要说明本页内容中你发现的问题，我们会尽快核实并更新。</p>
+    <div class="modal-actions">
+      <button class="btn-sm btn-gray" id="modalCancel" type="button">取消</button>
+      <button class="btn-sm btn-brand" id="modalOk" type="button">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 1. 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* 2. 标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var noResult = document.getElementById('noResult');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.dataset.filter;
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.dataset.cat === f);
+        card.style.display = match ? '' : 'none';
+        if(match) visible++;
+      });
+      noResult.classList.toggle('show', visible === 0);
+    });
+  });
+
+  /* 3. 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        countEl.textContent = Math.max(0, n - 1);
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        countEl.textContent = n + 1;
+      }
+    });
+  });
+
+  /* 4. 评论提交前端反馈 */
+  var form = document.getElementById('commentForm');
+  var input = document.getElementById('commentInput');
+  var list = document.getElementById('commentList');
+  var avatarColors = ['#2f6fed','#ff6a3d','#16a37a','#5a3bb5','#c8491f'];
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = input.value.trim();
+    if(!text) return;
+    var li = document.createElement('li');
+    li.className = 'comment';
+    var av = document.createElement('span');
+    av.className = 'avatar';
+    av.setAttribute('aria-hidden','true');
+    av.style.background = avatarColors[Math.floor(Math.random()*avatarColors.length)];
+    av.textContent = '我';
+    var body = document.createElement('div');
+    body.className = 'comment-body';
+    var strong = document.createElement('strong');
+    strong.textContent = '本站访客';
+    var p = document.createElement('p');
+    p.textContent = text;
+    var time = document.createElement('time');
+    time.textContent = '刚刚';
+    body.appendChild(strong);
+    body.appendChild(p);
+    body.appendChild(time);
+    li.appendChild(av);
+    li.appendChild(body);
+    list.insertBefore(li, list.firstChild);
+    input.value = '';
+    showToast('讨论已发布，感谢你的参与');
+  });
+
+  /* 5. Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 6. 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var link = window.location.href.split('#')[0] + '#join';
+    function done(){ showToast('社群入口链接已复制'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+  });
+
+  /* 7. 反馈弹窗 */
+  var modal = document.getElementById('modal');
+  var modalOk = document.getElementById('modalOk');
+  var modalCancel = document.getElementById('modalCancel');
+  function openModal(){
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    modalCancel.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('reportBtn').addEventListener('click', openModal);
+  modalCancel.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  modalOk.addEventListener('click', function(){
+    closeModal();
+    showToast('反馈已提交，感谢你的建议');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  /* 8. 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
